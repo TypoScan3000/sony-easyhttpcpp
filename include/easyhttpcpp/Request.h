@@ -156,7 +156,7 @@ public:
         /**
          * @brief Request Get Method
          * 
-         * default of http method is get method.
+         * The default http method is the get method.
          * @return Builder
          */
         Builder& httpGet();
@@ -236,7 +236,7 @@ public:
         Builder& setHeaders(Headers::Ptr pHeaders);
 
         /**
-         * @Get request header
+         * @brief Get request header
          * @return Header
          */
         Headers::Ptr getHeaders() const;
@@ -249,7 +249,7 @@ public:
         Builder& setTag(const void* pTag);
 
         /**
-         * :brief Get tag.
+         * @brief Get tag.
          * @return tag
          */
         const void* getTag() const;

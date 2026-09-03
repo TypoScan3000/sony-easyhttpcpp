@@ -170,7 +170,7 @@ bool LruCacheByDataSizeStrategy::createRemoveLruDataList(LruKeyList& keys, size_
         CacheInfoWithDataSize::Ptr pCacheInfo = *it;
         keys.push_front(pCacheInfo->getKey());
         targetSize += pCacheInfo->getDataSize();
-        EASYHTTPCPP_LOG_D(Tag, "createRemoveLruDataList: dataDize=%zu key=%s", pCacheInfo->getDataSize(),
+        EASYHTTPCPP_LOG_D(Tag, "createRemoveLruDataList: dataSize=%zu key=%s", pCacheInfo->getDataSize(),
                 pCacheInfo->getKey().c_str());
 
         ++it;

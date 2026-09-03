@@ -68,7 +68,7 @@ void QueuedThreadPool::start(RefCountedRunnable::Ptr pTask)
 
     if (!pTask) {
         EASYHTTPCPP_LOG_D(Tag, "Task is NULL");
-        throw ExecutorServiceIllegalArgumentException("Can not start task, task is not allow NULL");
+        throw ExecutorServiceIllegalArgumentException("Can not start task, task must not be NULL");
     }
 
     // create RunnableWorker
@@ -168,13 +168,13 @@ void QueuedThreadPool::initialize(unsigned int corePoolSize, unsigned int maximu
     if (corePoolSize == 0 || maximumPoolSize < corePoolSize) {
         EASYHTTPCPP_LOG_D(Tag, "corePoolSize = %u, maximumPoolSize = %u", corePoolSize, maximumPoolSize);
         throw ExecutorServiceIllegalArgumentException("Can not generate QueuedThreadPool, "
-                "corePoolSize is not allow 0 and corePoolSize should be smaller than maximumPoolSize");
+                "corePoolSize must not be 0 and corePoolSize should be smaller than maximumPoolSize");
     }
 
     if (!pWorkerQueue) {
         EASYHTTPCPP_LOG_D(Tag, "BlockingQueue is NULL");
         throw ExecutorServiceIllegalArgumentException(
-                "Can not generate QueuedThreadPool, BlockingQueue is not allow NULL");
+                "Can not generate QueuedThreadPool, BlockingQueue must not be NULL");
     }
 
     m_pThreadPool = new Poco::ThreadPool(static_cast<int>(corePoolSize), static_cast<int>(maximumPoolSize), IdleTime);
